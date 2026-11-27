@@ -95,6 +95,7 @@
 
 .first-fix-keywords-box{max-width:620px}.first-fix-keywords-list{display:grid;gap:8px;margin:14px 0;max-height:360px;overflow:auto}.first-fix-keyword-row{border:1px solid #d6dde3;border-radius:8px;padding:10px 12px;background:#fff}.first-fix-keyword-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.first-fix-keyword-text{font-weight:600;overflow-wrap:anywhere}.first-fix-keyword-title-badge{display:inline-block;margin-left:7px;padding:3px 7px;border-radius:999px;background:#e7f6ed;color:#16733b;font-size:11px;font-weight:700;vertical-align:middle}.first-fix-keyword-actions{display:flex;align-items:center;gap:7px;flex:none}.first-fix-keyword-remove{flex:none;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:6px;padding:6px 10px;cursor:pointer}.first-fix-keyword-remove:hover{background:#fff3f3}.first-fix-keyword-variants{display:none;margin:10px 0 0;padding:9px 11px;border-radius:7px;background:#f7f9fb;border:1px solid #e3e8ed}.first-fix-keyword-variants.show{display:block}.first-fix-keyword-variants-title{font-size:12px;font-weight:700;color:#68737d;margin-bottom:6px}.first-fix-keyword-variant{font-size:13px;padding:2px 0;overflow-wrap:anywhere}.first-fix-keyword-add{margin-top:6px}.first-fix-keyword-add .copy-row{display:flex;gap:8px;align-items:center}.first-fix-keyword-add input{flex:1;min-width:0}.first-fix-keyword-add .error{min-height:20px;margin-top:6px}.first-fix-keyword-options{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#34404b}.first-fix-keyword-options input{width:auto}.first-fix-keyword-hint{font-size:12px;color:#68737d;line-height:1.4;margin-top:5px}
 .permit-recipient-box{max-width:780px;max-height:90vh;max-height:calc(100dvh - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}.permit-recipient-global-site{margin:14px 0 18px}.permit-recipient-global-site label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}.permit-recipient-global-site select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #ccd3d8;border-radius:6px;font-size:16px;background:#fff}.permit-recipient-tabs{display:flex;gap:6px;border-bottom:1px solid #d6dde3;margin:0 0 16px;overflow-x:auto}.permit-recipient-tab{flex:none;border:0;border-bottom:3px solid transparent;background:transparent;color:#48545f;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer}.permit-recipient-tab[aria-selected="true"]{color:#087d36;border-bottom-color:#008e39}.permit-recipient-tab:hover{background:#f5f8f6}.permit-recipient-panel[hidden]{display:none}.permit-recipient-panel-title{font-size:18px;margin:0 0 5px}.permit-recipient-panel-hint{font-size:13px;color:#68737d;line-height:1.45;margin:0 0 13px}.permit-recipient-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.permit-recipient-form .wide{grid-column:1/-1}.permit-recipient-rows{display:grid;gap:8px;margin-top:14px;max-height:30vh;overflow:auto}.permit-recipient-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #d6dde3;border-radius:8px;padding:10px 12px;background:#fff}.permit-recipient-row span{overflow-wrap:anywhere;min-width:0}.permit-recipient-empty{color:#68737d;padding:12px 0}.permit-recipient-row button{padding:7px 10px}.permit-recipient-row .recipient-disabled{color:#68737d;font-size:12px}.permit-recipient-form select,.permit-recipient-form input{width:100%;box-sizing:border-box;padding:10px 11px;margin:7px 0;border:1px solid #ccd3d8;border-radius:6px;font-size:15px;background:#fff}.permit-recipient-hint{font-size:13px;color:#68737d;line-height:1.45;margin:0 0 14px}.permit-recipient-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.permit-recipient-divider{border:0;border-top:1px solid #e3e8ed;margin:20px 0 16px}.permit-recipient-subtitle{margin:0 0 8px;font-size:17px}.permit-recipient-status{font-size:13px;color:#68737d;min-height:18px;margin-top:7px}
+.permit-recipient-add-trigger{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:12px 0 4px;border:1px dashed #98a6b3;border-radius:8px;background:#f7f9fa;color:#34404b;font-size:15px;font-weight:700;cursor:pointer}.permit-recipient-add-trigger:hover{background:#eef3f0;border-color:#008e39;color:#087d36}.permit-recipient-add-trigger .plus{display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:#008e39;color:#fff;font-size:22px;font-weight:400;line-height:1}.permit-recipient-entry-form[hidden],.permit-recipient-add-trigger[hidden]{display:none}
 @media(max-width:650px){.permit-recipient-form{grid-template-columns:1fr}.permit-recipient-form .wide{grid-column:auto}.permit-recipient-row{grid-template-columns:minmax(0,1fr) auto}.permit-recipient-row span:nth-child(2){grid-column:1;grid-row:2}.permit-recipient-row button{grid-column:2;grid-row:1/3}}
 html.permit-recipients-scroll-locked,body.permit-recipients-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important}
 #permitRecipientsModal{overscroll-behavior:contain;}
@@ -185,33 +186,42 @@ html.permit-recipients-scroll-locked,body.permit-recipients-scroll-locked{overfl
   <section class="permit-recipient-panel" id="recipientPanelTo" role="tabpanel" aria-labelledby="recipientTabTo">
     <h3 class="permit-recipient-panel-title">Recipients</h3>
     <p class="permit-recipient-panel-hint">Each recipient receives the selected site's summary.</p>
-    <div class="permit-recipient-form">
-      <div><label for="recipientContractor">Sub-contractor</label><select id="recipientContractor"></select></div>
-      <div><label for="recipientEmail">Recipient email</label><input id="recipientEmail" type="email" autocomplete="email" placeholder="name@example.ie"></div>
+    <button class="permit-recipient-add-trigger" id="recipientAddOpen" type="button" aria-expanded="false" aria-controls="recipientEntryForm"><span class="plus" aria-hidden="true">+</span><span>Add recipient</span></button>
+    <div class="permit-recipient-entry-form" id="recipientEntryForm" hidden>
+      <div class="permit-recipient-form">
+        <div><label for="recipientContractor">Sub-contractor</label><select id="recipientContractor"></select></div>
+        <div><label for="recipientEmail">Recipient email</label><input id="recipientEmail" type="email" autocomplete="email" placeholder="name@example.ie"></div>
+      </div>
+      <div class="permit-recipient-actions"><button class="btn secondary" id="recipientAddCancel" type="button">Cancel</button><button class="btn primary" id="recipientAdd">Save recipient</button></div>
     </div>
-    <div class="permit-recipient-actions"><button class="btn primary" id="recipientAdd">Add recipient</button></div>
     <div class="permit-recipient-status" id="recipientStatus" role="status" aria-live="polite"></div>
     <div id="recipientRows" class="permit-recipient-rows">Loading recipients…</div>
   </div>
   <section class="permit-recipient-panel" id="recipientPanelCc" role="tabpanel" aria-labelledby="recipientTabCc" hidden>
     <h3 class="permit-recipient-panel-title">CC people</h3>
     <p class="permit-recipient-panel-hint">CC contacts are checked by default when emails are prepared. Untick anyone you want to leave off.</p>
-    <div class="permit-recipient-form">
-      <div><label for="ccRecipientName">Name</label><input id="ccRecipientName" type="text" autocomplete="name" placeholder="Name"></div>
-      <div><label for="ccRecipientEmail">Email</label><input id="ccRecipientEmail" type="email" autocomplete="email" placeholder="name@example.ie"></div>
+    <button class="permit-recipient-add-trigger" id="ccRecipientAddOpen" type="button" aria-expanded="false" aria-controls="ccRecipientEntryForm"><span class="plus" aria-hidden="true">+</span><span>Add CC person</span></button>
+    <div class="permit-recipient-entry-form" id="ccRecipientEntryForm" hidden>
+      <div class="permit-recipient-form">
+        <div><label for="ccRecipientName">Name</label><input id="ccRecipientName" type="text" autocomplete="name" placeholder="Name"></div>
+        <div><label for="ccRecipientEmail">Email</label><input id="ccRecipientEmail" type="email" autocomplete="email" placeholder="name@example.ie"></div>
+      </div>
+      <div class="permit-recipient-actions"><button class="btn secondary" id="ccRecipientAddCancel" type="button">Cancel</button><button class="btn primary" id="ccRecipientAdd">Save CC person</button></div>
     </div>
-    <div class="permit-recipient-actions"><button class="btn primary" id="ccRecipientAdd">Add CC person</button></div>
     <div class="permit-recipient-status" id="ccRecipientStatus" role="status" aria-live="polite"></div>
     <div id="ccRecipientRows" class="permit-recipient-rows">Loading CC people…</div>
   </div>
   <section class="permit-recipient-panel" id="recipientPanelBcc" role="tabpanel" aria-labelledby="recipientTabBcc" hidden>
     <h3 class="permit-recipient-panel-title">BCC people</h3>
     <p class="permit-recipient-panel-hint">BCC contacts are hidden from To and CC. They start selected; you can untick anyone before sending.</p>
-    <div class="permit-recipient-form">
-      <div><label for="bccRecipientName">Name</label><input id="bccRecipientName" type="text" autocomplete="name" placeholder="Name"></div>
-      <div><label for="bccRecipientEmail">Email</label><input id="bccRecipientEmail" type="email" autocomplete="email" placeholder="name@example.ie"></div>
+    <button class="permit-recipient-add-trigger" id="bccRecipientAddOpen" type="button" aria-expanded="false" aria-controls="bccRecipientEntryForm"><span class="plus" aria-hidden="true">+</span><span>Add BCC person</span></button>
+    <div class="permit-recipient-entry-form" id="bccRecipientEntryForm" hidden>
+      <div class="permit-recipient-form">
+        <div><label for="bccRecipientName">Name</label><input id="bccRecipientName" type="text" autocomplete="name" placeholder="Name"></div>
+        <div><label for="bccRecipientEmail">Email</label><input id="bccRecipientEmail" type="email" autocomplete="email" placeholder="name@example.ie"></div>
+      </div>
+      <div class="permit-recipient-actions"><button class="btn secondary" id="bccRecipientAddCancel" type="button">Cancel</button><button class="btn primary" id="bccRecipientAdd">Save BCC person</button></div>
     </div>
-    <div class="permit-recipient-actions"><button class="btn primary" id="bccRecipientAdd">Add BCC person</button></div>
     <div class="permit-recipient-status" id="bccRecipientStatus" role="status" aria-live="polite"></div>
     <div id="bccRecipientRows" class="permit-recipient-rows">Loading BCC people…</div>
   </div>
@@ -582,7 +592,18 @@ function updateRecipientCounts(){
   $('recipientCountCc').textContent=`(${permitCcRows.filter(row=>String(row.site_id||'')===siteId).length})`;
   $('recipientCountBcc').textContent=`(${permitBccRows.filter(row=>String(row.site_id||'')===siteId).length})`;
 }
+function setRecipientEntryOpen(type,open){
+  const ids={to:['recipientAddOpen','recipientEntryForm','recipientContractor'],cc:['ccRecipientAddOpen','ccRecipientEntryForm','ccRecipientName'],bcc:['bccRecipientAddOpen','bccRecipientEntryForm','bccRecipientName']}[type];
+  if(!ids)return;
+  const [buttonId,formId,focusId]=ids;
+  $(buttonId).hidden=open;
+  $(buttonId).setAttribute('aria-expanded',String(open));
+  $(formId).hidden=!open;
+  if(open)$(focusId).focus();
+}
+function closeRecipientEntryForms(){['to','cc','bcc'].forEach(type=>setRecipientEntryOpen(type,false));}
 function showRecipientTab(tab){
+  closeRecipientEntryForms();
   const config={to:['recipientTabTo','recipientPanelTo'],cc:['recipientTabCc','recipientPanelCc'],bcc:['recipientTabBcc','recipientPanelBcc']};
   Object.entries(config).forEach(([key,[buttonId,panelId]])=>{
     const active=key===tab;
@@ -687,6 +708,7 @@ async function addPermitRecipient(){
   if(error){setRecipientStatus(error.code==='23505'?'That recipient is already mapped to this site and sub-contractor.':error.message);return;}
   $('recipientEmail').value='';
   setRecipientStatus('Recipient added.');
+  setRecipientEntryOpen('to',false);
   await loadPermitRecipients();
 }
 async function removePermitRecipient(id){
@@ -701,13 +723,14 @@ async function addPermitCcRecipient(){
   const siteId=selectedRecipientSiteId();
   const displayName=$('ccRecipientName').value.trim();
   const email=$('ccRecipientEmail').value.trim().toLowerCase();
-  if(!siteId||!displayName){setCcRecipientStatus('Choose a site and enter the person’s name.');return;}
+  if(!siteId||!displayName){setCcRecipientStatus('Enter the person’s name.');return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCcRecipientStatus('Enter a valid email address.');return;}
   setCcRecipientStatus('Adding CC person…');
   const {error}=await supabaseClient.from('permit_summary_cc_recipients').insert({site_id:siteId,display_name:displayName,email,is_active:true});
   if(error){setCcRecipientStatus(error.code==='23505'?'That email address is already on the CC list for this site.':error.message);return;}
   $('ccRecipientName').value='';$('ccRecipientEmail').value='';
   setCcRecipientStatus('CC person added.');
+  setRecipientEntryOpen('cc',false);
   await loadPermitCcRecipients();
 }
 async function removePermitCcRecipient(id){
@@ -722,13 +745,14 @@ async function addPermitBccRecipient(){
   const siteId=selectedRecipientSiteId();
   const displayName=$('bccRecipientName').value.trim();
   const email=$('bccRecipientEmail').value.trim().toLowerCase();
-  if(!siteId||!displayName){setBccRecipientStatus('Choose a site and enter the person’s name.');return;}
+  if(!siteId||!displayName){setBccRecipientStatus('Enter the person’s name.');return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setBccRecipientStatus('Enter a valid email address.');return;}
   setBccRecipientStatus('Adding BCC person…');
   const {error}=await supabaseClient.from('permit_summary_bcc_recipients').insert({site_id:siteId,display_name:displayName,email,is_active:true});
   if(error){setBccRecipientStatus(error.code==='23505'?'That email address is already on the BCC list for this site.':error.message);return;}
   $('bccRecipientName').value='';$('bccRecipientEmail').value='';
   setBccRecipientStatus('BCC person added.');
+  setRecipientEntryOpen('bcc',false);
   await loadPermitBccRecipients();
 }
 async function removePermitBccRecipient(id){
@@ -1298,6 +1322,12 @@ $('recipientGlobalSite').onchange=changeRecipientSite;
 $('recipientTabTo').onclick=()=>showRecipientTab('to');
 $('recipientTabCc').onclick=()=>showRecipientTab('cc');
 $('recipientTabBcc').onclick=()=>showRecipientTab('bcc');
+$('recipientAddOpen').onclick=()=>setRecipientEntryOpen('to',true);
+$('recipientAddCancel').onclick=()=>setRecipientEntryOpen('to',false);
+$('ccRecipientAddOpen').onclick=()=>setRecipientEntryOpen('cc',true);
+$('ccRecipientAddCancel').onclick=()=>setRecipientEntryOpen('cc',false);
+$('bccRecipientAddOpen').onclick=()=>setRecipientEntryOpen('bcc',true);
+$('bccRecipientAddCancel').onclick=()=>setRecipientEntryOpen('bcc',false);
 $('recipientAdd').onclick=addPermitRecipient;
 $('recipientEmail').addEventListener('keydown',event=>{if(event.key==='Enter')addPermitRecipient()});
 $('ccRecipientAdd').onclick=addPermitCcRecipient;
