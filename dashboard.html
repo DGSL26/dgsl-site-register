@@ -587,10 +587,15 @@ async function populateRecipientContractors(){
   const names=[...new Set((data||[]).map(row=>String(row.contractor||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
   select.innerHTML=names.length?names.map(name=>`<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join(''):'<option value="">No sub-contractors found in this site’s register</option>';
 }
+function rowsForSelectedRecipientSite(rows,siteSelectId){
+  const siteId=String($(siteSelectId)?.value||'');
+  return siteId?rows.filter(row=>String(row.site_id||'')===siteId):[];
+}
 function renderPermitRecipientRows(){
   const target=$('recipientRows');
-  if(!permitRecipientRows.length){target.innerHTML='<div class="permit-recipient-empty">No recipients have been added yet.</div>';return;}
-  target.innerHTML=permitRecipientRows.map(row=>{
+  const visibleRows=rowsForSelectedRecipientSite(permitRecipientRows,'recipientSite');
+  if(!visibleRows.length){target.innerHTML='<div class="permit-recipient-empty">No recipients have been added for this site yet.</div>';return;}
+  target.innerHTML=visibleRows.map(row=>{
     const site=cachedSites.find(item=>item.site_id===row.site_id);
     return `<div class="permit-recipient-row"><span>${escapeHtml(row.email)}</span><span>${escapeHtml(site?.site_name||row.site_id)}</span><span>${escapeHtml(row.contractor)}</span><button class="btn secondary" data-recipient-remove="${escapeHtml(row.id)}">Remove</button></div>`;
   }).join('');
@@ -606,8 +611,9 @@ async function loadPermitRecipients(){
 }
 function renderPermitCcRows(){
   const target=$('ccRecipientRows');
-  if(!permitCcRows.length){target.innerHTML='<div class="permit-recipient-empty">No CC people have been added yet.</div>';return;}
-  target.innerHTML=permitCcRows.map(row=>{
+  const visibleRows=rowsForSelectedRecipientSite(permitCcRows,'ccRecipientSite');
+  if(!visibleRows.length){target.innerHTML='<div class="permit-recipient-empty">No CC people have been added for this site yet.</div>';return;}
+  target.innerHTML=visibleRows.map(row=>{
     const site=cachedSites.find(item=>item.site_id===row.site_id);
     return `<div class="permit-recipient-row"><span>${escapeHtml(row.display_name)}</span><span>${escapeHtml(row.email)}</span><span>${escapeHtml(site?.site_name||row.site_id)}</span><button class="btn secondary" data-cc-recipient-remove="${escapeHtml(row.id)}">Remove</button></div>`;
   }).join('');
@@ -624,8 +630,9 @@ async function loadPermitCcRecipients(){
 function setBccRecipientStatus(message){$('bccRecipientStatus').textContent=message||'';}
 function renderPermitBccRows(){
   const target=$('bccRecipientRows');
-  if(!permitBccRows.length){target.innerHTML='<div class="permit-recipient-empty">No BCC people have been added yet.</div>';return;}
-  target.innerHTML=permitBccRows.map(row=>{
+  const visibleRows=rowsForSelectedRecipientSite(permitBccRows,'bccRecipientSite');
+  if(!visibleRows.length){target.innerHTML='<div class="permit-recipient-empty">No BCC people have been added for this site yet.</div>';return;}
+  target.innerHTML=visibleRows.map(row=>{
     const site=cachedSites.find(item=>item.site_id===row.site_id);
     return `<div class="permit-recipient-row"><span>${escapeHtml(row.display_name)}</span><span>${escapeHtml(row.email)}</span><span>${escapeHtml(site?.site_name||row.site_id)}</span><button class="btn secondary" data-bcc-recipient-remove="${escapeHtml(row.id)}">Remove</button></div>`;
   }).join('');
@@ -1268,6 +1275,9 @@ $('settingsPermitRecipients').onclick=()=>{$('settingsModal').classList.remove('
 $('permitRecipientsClose').onclick=closePermitRecipients;
 $('permitRecipientsDone').onclick=closePermitRecipients;
 $('recipientSite').onchange=populateRecipientContractors;
+$('recipientSite').addEventListener('change',renderPermitRecipientRows);
+$('ccRecipientSite').addEventListener('change',renderPermitCcRows);
+$('bccRecipientSite').addEventListener('change',renderPermitBccRows);
 $('recipientAdd').onclick=addPermitRecipient;
 $('recipientEmail').addEventListener('keydown',event=>{if(event.key==='Enter')addPermitRecipient()});
 $('ccRecipientAdd').onclick=addPermitCcRecipient;
