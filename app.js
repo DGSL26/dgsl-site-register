@@ -448,12 +448,10 @@ function openWorkPermitOverviewDialog() {
 
         <div class="overview-mode-tabs" role="tablist" aria-label="Choose what to do">
           <button type="button" id="overviewTabDownload" class="overview-mode-tab" role="tab" aria-selected="true" aria-controls="overviewDownloadPanel">
-            <span class="overview-mode-tab-title">Download one PDF</span>
-            <span class="overview-mode-tab-description">Get one subcontractor's summary</span>
+            <span class="overview-mode-tab-title">Download a PDF</span>
           </button>
           <button type="button" id="overviewTabEmail" class="overview-mode-tab" role="tab" aria-selected="false" aria-controls="overviewEmailPanel">
             <span class="overview-mode-tab-title">Email summaries</span>
-            <span class="overview-mode-tab-description">Send summaries to selected recipients</span>
           </button>
         </div>
 
