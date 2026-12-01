@@ -446,27 +446,48 @@ function openWorkPermitOverviewDialog() {
           <button type="button" class="icon" id="closeWorkPermitOverview" aria-label="Close">×</button>
         </div>
 
-        <div id="overviewMissingRecipientAlert" class="overview-missing-recipient-alert" role="alert" hidden>
-          <div class="overview-missing-recipient-copy">
-            <strong>Recipient email missing</strong>
-            <p id="overviewMissingRecipientText"></p>
-          </div>
-          <div class="overview-missing-recipient-actions">
-            <button type="button" id="overviewMissingRecipientRemind" class="overview-reminder-button">Remind me later</button>
-            <button type="button" id="overviewMissingRecipientDismiss" class="overview-dismiss-button">Dismiss</button>
-          </div>
+        <div class="overview-mode-tabs" role="tablist" aria-label="Choose what to do">
+          <button type="button" id="overviewTabDownload" class="overview-mode-tab" role="tab" aria-selected="true" aria-controls="overviewDownloadPanel">
+            <span class="overview-mode-tab-title">Download one PDF</span>
+            <span class="overview-mode-tab-description">Get one subcontractor's summary</span>
+          </button>
+          <button type="button" id="overviewTabEmail" class="overview-mode-tab" role="tab" aria-selected="false" aria-controls="overviewEmailPanel">
+            <span class="overview-mode-tab-title">Email summaries</span>
+            <span class="overview-mode-tab-description">Send summaries to selected recipients</span>
+          </button>
         </div>
 
-        <div class="overview-form">
-          <label for="overviewContractor">Sub-Contractor</label>
-          <select id="overviewContractor">
-            <option value="">Select a sub-contractor</option>
-          </select>
-          <p class="overview-help">Shows open and on-hold work permits only. Choose a sub-contractor here to download one summary.</p>
+        <section id="overviewDownloadPanel" class="overview-mode-panel overview-download-panel" role="tabpanel" aria-labelledby="overviewTabDownload">
+          <div class="overview-download-heading">
+            <h3>Choose a subcontractor to download their summary</h3>
+            <p>Open and on-hold permits only.</p>
+          </div>
+          <div class="overview-download-controls">
+            <div class="overview-form">
+              <label for="overviewContractor">Sub-contractor</label>
+              <select id="overviewContractor">
+                <option value="">Select a sub-contractor</option>
+              </select>
+            </div>
+            <button type="button" id="overviewDownloadPdf" class="primary overview-primary">Download PDF</button>
+          </div>
           <p id="overviewCount" class="overview-count">Select a sub-contractor to continue.</p>
-        </div>
+        </section>
 
-        <section class="overview-bulk-email" aria-label="Email recipients">
+        <section id="overviewEmailPanel" class="overview-mode-panel overview-email-panel" role="tabpanel" aria-labelledby="overviewTabEmail" hidden>
+          <div class="overview-missing-recipient-alert" id="overviewMissingRecipientAlert" role="alert" hidden>
+            <div class="overview-missing-recipient-copy">
+              <strong>Recipient email missing</strong>
+              <p id="overviewMissingRecipientText"></p>
+            </div>
+            <div class="overview-missing-recipient-actions">
+              <button type="button" id="overviewMissingRecipientRemind" class="overview-reminder-button">Remind me later</button>
+              <button type="button" id="overviewMissingRecipientDismiss" class="overview-dismiss-button">Dismiss</button>
+            </div>
+          </div>
+          <div class="overview-email-scroll">
+            <p class="overview-email-intro">Choose who should receive the summaries. Each selected recipient gets their subcontractor's summary.</p>
+            <section class="overview-bulk-email" aria-label="Email recipients">
           <div class="overview-list-heading">
             <div><h3>To recipients</h3><p>Everyone starts selected. Each person gets the summary for their sub-contractor.</p></div>
             <div class="overview-list-controls">
@@ -493,14 +514,13 @@ function openWorkPermitOverviewDialog() {
             </div>
           </div>
           <div id="overviewEmailBcc" class="overview-check-list">Loading BCC contacts…</div>
+            </section>
+          </div>
+          <div class="overview-email-footer">
+            <button type="button" id="overviewEmailPdf" class="primary overview-primary">Send selected emails</button>
+            <p id="overviewEmailStatus" class="overview-help" role="status" aria-live="polite"></p>
+          </div>
         </section>
-
-        <div class="overview-actions">
-          <button type="button" id="overviewDownloadPdf" class="primary overview-primary">Download PDF</button>
-          <button type="button" id="overviewEmailPdf" class="primary overview-primary">Send selected emails</button>
-          <button type="button" id="overviewDownloadExcel" class="settings-option overview-secondary">Download Excel</button>
-          <p id="overviewEmailStatus" class="overview-help" role="status" aria-live="polite"></p>
-        </div>
       </div>
     `;
     document.body.appendChild(dialog);
@@ -509,7 +529,8 @@ function openWorkPermitOverviewDialog() {
     dialog.querySelector('#overviewContractor').addEventListener('change', updateWorkPermitOverviewDialog);
     dialog.querySelector('#overviewDownloadPdf').onclick = () => downloadWorkPermitOverview('pdf');
     dialog.querySelector('#overviewEmailPdf').onclick = () => emailWorkPermitOverview();
-    dialog.querySelector('#overviewDownloadExcel').onclick = () => downloadWorkPermitOverview('excel');
+    dialog.querySelector('#overviewTabDownload').onclick = () => setWorkPermitOverviewMode(dialog, 'download');
+    dialog.querySelector('#overviewTabEmail').onclick = () => setWorkPermitOverviewMode(dialog, 'email');
     dialog.querySelector('#overviewMissingRecipientDismiss').onclick = dismissMissingRecipientAlert;
     dialog.querySelector('#overviewMissingRecipientRemind').onclick = snoozeMissingRecipientAlert;
     dialog.querySelector('#overviewToAll').onclick = () => setOverviewCheckboxes('.overview-to-choice', true);
@@ -523,11 +544,25 @@ function openWorkPermitOverviewDialog() {
 
   populateWorkPermitOverviewContractors(dialog.querySelector('#overviewContractor'));
   updateWorkPermitOverviewDialog();
+  setWorkPermitOverviewMode(dialog, 'download');
   if (!dialog.open) {
     lockOverviewEmailBackground();
     dialog.showModal();
   }
   loadPermitEmailOptions();
+}
+
+function setWorkPermitOverviewMode(dialog, mode) {
+  if (!dialog) return;
+  const isDownload = mode === 'download';
+  const downloadTab = dialog.querySelector('#overviewTabDownload');
+  const emailTab = dialog.querySelector('#overviewTabEmail');
+  const downloadPanel = dialog.querySelector('#overviewDownloadPanel');
+  const emailPanel = dialog.querySelector('#overviewEmailPanel');
+  downloadTab.setAttribute('aria-selected', String(isDownload));
+  emailTab.setAttribute('aria-selected', String(!isDownload));
+  downloadPanel.hidden = !isDownload;
+  emailPanel.hidden = isDownload;
 }
 
 function getOpenWorkPermitsForContractor(contractor) {
@@ -572,7 +607,6 @@ function updateWorkPermitOverviewDialog() {
   if (!dialog) return;
   const select = dialog.querySelector('#overviewContractor');
   const pdfButton = dialog.querySelector('#overviewDownloadPdf');
-  const excelButton = dialog.querySelector('#overviewDownloadExcel');
   const emailButton = dialog.querySelector('#overviewEmailPdf');
   const count = dialog.querySelector('#overviewCount');
   const contractor = select?.value || '';
@@ -585,7 +619,6 @@ function updateWorkPermitOverviewDialog() {
   }
 
   pdfButton.disabled = !contractor || permits.length === 0;
-  excelButton.disabled = !contractor || permits.length === 0;
   updateOverviewEmailSendButton(emailButton);
 }
 

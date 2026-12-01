@@ -2217,17 +2217,33 @@ body.change-log-open {
    WORK PERMIT OVERVIEW
    ============================================================ */
 .work-permit-overview-dialog { width:min(430px, calc(100vw - 32px)) !important; max-width:430px !important; }
-.overview-form { padding-top:18px; }
+.overview-form { padding-top:0; min-width:0; }
 .overview-form label { display:block; margin-bottom:7px; font-weight:700; color:#1f2933; }
 .overview-form select { width:100%; box-sizing:border-box; }
 .overview-help { margin:8px 0 0; color:#68737d; font-size:13px; }
-.overview-count { margin:15px 0 0; font-weight:600; color:#1f4e78; }
-.overview-actions { display:grid; gap:10px; padding-top:18px; }
+.overview-count { margin:12px 0 0; font-weight:600; color:#1f4e78; }
 .overview-primary { width:100%; min-height:44px; }
-.overview-secondary { text-align:center; }
-.overview-actions button:disabled { opacity:.5; cursor:not-allowed; }
-.work-permit-overview-dialog { width:min(760px, calc(100vw - 32px)) !important; max-width:760px !important; max-height:92vh; overflow:auto; }
-.overview-bulk-email { margin-top:18px; border-top:1px solid #e1e6ea; padding-top:15px; }
+.overview-primary:disabled { opacity:.5; cursor:not-allowed; }
+.work-permit-overview-dialog { width:min(950px, 94vw) !important; max-width:950px !important; height:82vh; height:82dvh; max-height:82vh; max-height:82dvh; overflow:hidden; }
+.work-permit-overview-dialog .header-dialog-inner { display:flex; flex-direction:column; height:100%; min-height:0; }
+.overview-mode-tabs { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px 0; flex:none; }
+.overview-mode-tab { display:flex; flex-direction:column; align-items:flex-start; gap:5px; width:100%; min-height:72px; padding:12px 15px; border:1px solid #d5dde5; border-radius:10px; background:#fff; color:#34404b; text-align:left; cursor:pointer; }
+.overview-mode-tab:hover { background:#f7f9fb; border-color:#9bb2c6; }
+.overview-mode-tab[aria-selected="true"] { border:2px solid #1f4e78; background:#edf5fc; color:#1f4e78; box-shadow:0 2px 0 #1f4e78; }
+.overview-mode-tab-title { font-size:16px; font-weight:800; }
+.overview-mode-tab-description { font-size:13px; line-height:1.35; color:#68737d; }
+.overview-mode-panel { flex:1; min-height:0; }
+.overview-mode-panel[hidden] { display:none !important; }
+.overview-download-panel { display:flex; flex-direction:column; justify-content:flex-start; padding:18px 0 8px; border-top:1px solid #e1e6ea; }
+.overview-download-heading h3 { margin:0; font-size:18px; color:#17212b; }
+.overview-download-heading p { margin:6px 0 16px; color:#68737d; font-size:13px; }
+.overview-download-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,240px); align-items:end; gap:14px; }
+.overview-download-controls .overview-form label { margin-bottom:7px; }
+.overview-download-controls .overview-primary { min-height:46px; }
+.overview-email-panel { display:flex; flex-direction:column; overflow:hidden; border-top:1px solid #e1e6ea; }
+.overview-email-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding-right:4px; }
+.overview-email-intro { margin:14px 0 8px; color:#68737d; font-size:13px; }
+.overview-bulk-email { margin-top:8px; padding-top:8px; }
 .overview-list-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin:14px 0 8px; }
 .overview-list-heading h3 { margin:0; font-size:16px; }
 .overview-list-heading p,.overview-help { margin:4px 0 0; color:#68737d; font-size:12px; line-height:1.4; }
@@ -2255,15 +2271,20 @@ body.change-log-open {
 .overview-dismiss-button { background:#c62828; color:#fff; }
 .overview-cc-heading { margin-top:18px; }
 .overview-bcc-heading { margin-top:18px; }
-.overview-actions { grid-template-columns:1fr 1fr; }
-.overview-actions #overviewDownloadExcel,.overview-actions #overviewEmailStatus { grid-column:1/-1; }
+.overview-email-footer { display:grid; grid-template-columns:minmax(200px,280px) minmax(0,1fr); align-items:center; gap:14px; flex:none; padding:12px 0 0; border-top:1px solid #dfe4e8; background:#fff; }
+.overview-email-footer .overview-help { margin:0; }
 @media(max-width:600px) {
   .work-permit-overview-dialog { width:calc(100vw - 20px) !important; max-width:none !important; padding:16px; }
   .overview-list-heading { flex-direction:column; gap:6px; }
   .overview-missing-recipient-alert { align-items:stretch; flex-direction:column; }
   .overview-missing-recipient-actions { justify-content:flex-end; }
-  .overview-actions { grid-template-columns:1fr; }
-.overview-actions #overviewDownloadExcel,.overview-actions #overviewEmailStatus { grid-column:auto; }
+  .overview-download-controls { grid-template-columns:1fr; }
+  .overview-download-controls .overview-primary { width:100%; }
+  .overview-email-footer { grid-template-columns:1fr; gap:6px; }
+  .overview-mode-tabs { gap:8px; }
+  .overview-mode-tab { padding:10px; min-height:70px; }
+  .overview-mode-tab-title { font-size:14px; }
+  .overview-mode-tab-description { font-size:11px; }
 }
 
 /* Keep the email dialog itself scrollable on touch screens and freeze the page behind it. */
@@ -2275,8 +2296,7 @@ body.change-log-open {
   max-height: 82vh !important;
   max-height: 82dvh !important;
   padding: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow: hidden !important;
   overscroll-behavior: contain !important;
   -webkit-overflow-scrolling: touch !important;
   touch-action: pan-y;
