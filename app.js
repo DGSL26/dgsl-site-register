@@ -176,6 +176,7 @@ let supabaseClient = null;
 let records = [];
 let editing = null;
 let filter = 'All';
+let overviewMissingRecipientAlertTimer = null;
 
 const SITE_VERSION = '1.3.6';
 let NOTIFICATIONS_TABLE = SITE.notificationsTable;
@@ -445,6 +446,17 @@ function openWorkPermitOverviewDialog() {
           <button type="button" class="icon" id="closeWorkPermitOverview" aria-label="Close">×</button>
         </div>
 
+        <div id="overviewMissingRecipientAlert" class="overview-missing-recipient-alert" role="alert" hidden>
+          <div class="overview-missing-recipient-copy">
+            <strong>Recipient email missing</strong>
+            <p id="overviewMissingRecipientText"></p>
+          </div>
+          <div class="overview-missing-recipient-actions">
+            <button type="button" id="overviewMissingRecipientRemind" class="overview-reminder-button">Remind me later</button>
+            <button type="button" id="overviewMissingRecipientDismiss" class="overview-dismiss-button">Dismiss</button>
+          </div>
+        </div>
+
         <div class="overview-form">
           <label for="overviewContractor">Sub-Contractor</label>
           <select id="overviewContractor">
@@ -498,6 +510,8 @@ function openWorkPermitOverviewDialog() {
     dialog.querySelector('#overviewDownloadPdf').onclick = () => downloadWorkPermitOverview('pdf');
     dialog.querySelector('#overviewEmailPdf').onclick = () => emailWorkPermitOverview();
     dialog.querySelector('#overviewDownloadExcel').onclick = () => downloadWorkPermitOverview('excel');
+    dialog.querySelector('#overviewMissingRecipientDismiss').onclick = dismissMissingRecipientAlert;
+    dialog.querySelector('#overviewMissingRecipientRemind').onclick = snoozeMissingRecipientAlert;
     dialog.querySelector('#overviewToAll').onclick = () => setOverviewCheckboxes('.overview-to-choice', true);
     dialog.querySelector('#overviewToNone').onclick = () => setOverviewCheckboxes('.overview-to-choice', false);
     dialog.querySelector('#overviewCcAll').onclick = () => setOverviewCheckboxes('.overview-cc-choice', true);
@@ -593,6 +607,87 @@ function overviewStatusClass(status) {
   return '';
 }
 
+function normalizedContractorName(value) {
+  return String(value || '').trim().toLocaleLowerCase();
+}
+
+function getMissingPermitEmailContractors(options = window.dgslPermitEmailOptions || {}) {
+  const activeContractors = new Set(
+    (Array.isArray(options.recipients) ? options.recipients : [])
+      .filter(row => row?.is_active !== false && String(row?.email || '').trim())
+      .map(row => normalizedContractorName(row?.contractor))
+      .filter(Boolean)
+  );
+  return [...new Set(
+    records
+      .filter(record => record.status === 'Work Permit Open' || record.status === 'Work Permit on Hold')
+      .map(record => String(record.contractor || '').trim())
+      .filter(contractor => contractor && !activeContractors.has(normalizedContractorName(contractor)))
+  )].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+}
+
+function missingRecipientAlertStorageKeys() {
+  const siteKey = String(SITE.id || 'site').replace(/[^a-z0-9_-]/gi, '_');
+  return {
+    dismissed: `dgsl-missing-recipient-dismissed-${siteKey}`,
+    remindAt: `dgsl-missing-recipient-remind-${siteKey}`
+  };
+}
+
+function updateMissingRecipientAlert() {
+  const dialog = document.getElementById('dgslWorkPermitOverviewDialog');
+  const alert = dialog?.querySelector('#overviewMissingRecipientAlert');
+  const message = dialog?.querySelector('#overviewMissingRecipientText');
+  if (!alert || !message) return;
+  const missing = getMissingPermitEmailContractors();
+  if (!missing.length) {
+    alert.hidden = true;
+    const keys = missingRecipientAlertStorageKeys();
+    try { localStorage.removeItem(keys.dismissed); localStorage.removeItem(keys.remindAt); } catch (_) {}
+    if (overviewMissingRecipientAlertTimer) clearTimeout(overviewMissingRecipientAlertTimer);
+    overviewMissingRecipientAlertTimer = null;
+    return;
+  }
+
+  const signature = missing.map(normalizedContractorName).join('|');
+  const keys = missingRecipientAlertStorageKeys();
+  let dismissedSignature = '';
+  let remindAt = 0;
+  try {
+    dismissedSignature = localStorage.getItem(keys.dismissed) || '';
+    remindAt = Number(localStorage.getItem(keys.remindAt) || 0);
+  } catch (_) {}
+  const hiddenByDismiss = dismissedSignature === signature;
+  const hiddenBySnooze = remindAt > Date.now();
+  alert.hidden = hiddenByDismiss || hiddenBySnooze;
+  message.textContent = `${missing.join(', ')} ${missing.length === 1 ? 'has' : 'have'} open or on-hold permits in this summary but no recipient email address.`;
+
+  if (overviewMissingRecipientAlertTimer) clearTimeout(overviewMissingRecipientAlertTimer);
+  overviewMissingRecipientAlertTimer = null;
+  if (hiddenBySnooze) {
+    overviewMissingRecipientAlertTimer = setTimeout(() => {
+      overviewMissingRecipientAlertTimer = null;
+      updateMissingRecipientAlert();
+    }, Math.min(remindAt - Date.now() + 100, 2147483000));
+  }
+}
+
+function dismissMissingRecipientAlert() {
+  const missing = getMissingPermitEmailContractors();
+  const keys = missingRecipientAlertStorageKeys();
+  try {
+    localStorage.setItem(keys.dismissed, missing.map(normalizedContractorName).join('|'));
+    localStorage.removeItem(keys.remindAt);
+  } catch (_) {}
+  updateMissingRecipientAlert();
+}
+
+function snoozeMissingRecipientAlert() {
+  const keys = missingRecipientAlertStorageKeys();
+  try { localStorage.setItem(keys.remindAt, String(Date.now() + 30 * 60 * 1000)); } catch (_) {}
+  updateMissingRecipientAlert();
+}
+
 function setOverviewCheckboxes(selector, checked) {
   const dialog = document.getElementById('dgslWorkPermitOverviewDialog');
   if (!dialog) return;
@@ -621,13 +716,19 @@ function renderPermitEmailOptions(options) {
   const ccRecipients = Array.isArray(options?.ccRecipients) ? options.ccRecipients : [];
   const bccRecipients = Array.isArray(options?.bccRecipients) ? options.bccRecipients : [];
 
-  recipientsBox.innerHTML = recipients.length ? recipients.map(row => {
+  const recipientRows = recipients.length ? recipients.map(row => {
     const hasOpenPermits = getOpenWorkPermitsForContractor(row.contractor).length > 0;
     return `<label class="overview-check-row${hasOpenPermits ? '' : ' overview-check-disabled'}">
       <input class="overview-to-choice" type="checkbox" value="${esc(row.id)}" ${hasOpenPermits ? 'checked' : 'disabled'}>
       <span><strong>${esc(row.email)}</strong><small>${esc(row.contractor)}${hasOpenPermits ? '' : ' — no open permits'}</small></span>
     </label>`;
   }).join('') : '<p class="overview-list-empty">No active To recipients are set up for this site.</p>';
+  const missingContractors = getMissingPermitEmailContractors(options);
+  const missingRows = missingContractors.map(contractor => `<div class="overview-check-row overview-check-missing" role="note" aria-label="${esc(contractor)} is missing a recipient email address">
+    <span class="overview-missing-icon" aria-hidden="true">!</span>
+    <span><strong>${esc(contractor)}</strong><small>Missing recipient email address</small></span>
+  </div>`).join('');
+  recipientsBox.innerHTML = `${recipients.length ? recipientRows : (missingRows ? '' : recipientRows)}${missingRows}`;
 
   ccBox.innerHTML = ccRecipients.length ? ccRecipients.map(row => `<label class="overview-check-row">
     <input class="overview-cc-choice" type="checkbox" value="${esc(row.id)}" checked>
@@ -642,6 +743,7 @@ function renderPermitEmailOptions(options) {
   dialog.querySelectorAll('.overview-to-choice,.overview-cc-choice,.overview-bcc-choice').forEach(input => {
     input.addEventListener('change', () => updateOverviewEmailSendButton());
   });
+  updateMissingRecipientAlert();
   updateOverviewEmailSendButton();
 }
 

@@ -2241,6 +2241,18 @@ body.change-log-open {
 .overview-check-row strong,.overview-check-row small { overflow-wrap:anywhere; }
 .overview-check-row small,.overview-list-empty { color:#68737d; font-size:12px; margin:0; }
 .overview-check-disabled { opacity:.55; cursor:not-allowed; }
+.overview-check-missing { background:#fff1f0; border:1px solid #e4a5a2; color:#8f1d18; cursor:default; }
+.overview-check-missing:hover { background:#fff1f0; }
+.overview-check-missing small { color:#8f1d18; }
+.overview-missing-icon { display:inline-flex !important; align-items:center; justify-content:center; width:22px; height:22px; flex:none; border-radius:50%; background:#c62828; color:#fff; font-size:14px; font-weight:800; }
+.overview-missing-recipient-alert { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:14px 0 0; padding:12px 14px; border:1px solid #e1a3a0; border-left:5px solid #c62828; border-radius:8px; background:#fff1f0; color:#8f1d18; }
+.overview-missing-recipient-alert[hidden] { display:none !important; }
+.overview-missing-recipient-copy { min-width:0; }
+.overview-missing-recipient-copy strong { display:block; font-size:14px; }
+.overview-missing-recipient-copy p { margin:4px 0 0; font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
+.overview-missing-recipient-actions { display:flex; gap:8px; flex:none; }
+.overview-reminder-button,.overview-dismiss-button { border:1px solid #c62828; border-radius:6px; padding:8px 10px; background:#fff; color:#8f1d18; font-size:13px; font-weight:700; cursor:pointer; }
+.overview-dismiss-button { background:#c62828; color:#fff; }
 .overview-cc-heading { margin-top:18px; }
 .overview-bcc-heading { margin-top:18px; }
 .overview-actions { grid-template-columns:1fr 1fr; }
@@ -2248,6 +2260,8 @@ body.change-log-open {
 @media(max-width:600px) {
   .work-permit-overview-dialog { width:calc(100vw - 20px) !important; max-width:none !important; padding:16px; }
   .overview-list-heading { flex-direction:column; gap:6px; }
+  .overview-missing-recipient-alert { align-items:stretch; flex-direction:column; }
+  .overview-missing-recipient-actions { justify-content:flex-end; }
   .overview-actions { grid-template-columns:1fr; }
 .overview-actions #overviewDownloadExcel,.overview-actions #overviewEmailStatus { grid-column:auto; }
 }
