@@ -2084,42 +2084,6 @@ body.change-log-open {
 /* Remove the divider line directly beneath the Bug Reports title. */
 #dgslBugReportsDialog .header-dialog-head { border-bottom: 0 !important; }
 
-/* Phone only: balance the header so the logo and site title each use half the row. */
-@media (max-width: 600px) {
-  header > div:first-child {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 10px !important;
-    overflow: visible !important;
-  }
-
-  header > div:first-child > img {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    display: block !important;
-    object-fit: contain !important;
-  }
-
-  header > div:first-child > div {
-    min-width: 0 !important;
-    width: 100% !important;
-  }
-
-  header > div:first-child h1 {
-    font-size: 26px !important;
-    line-height: 1.08 !important;
-  }
-
-  header > div:first-child .eyebrow {
-    font-size: 12px !important;
-  }
-}
-
-
 /* ============================================================
    BUG REPORT DIALOG — HEADER SPACING
    ============================================================ */
@@ -2500,5 +2464,41 @@ header > div:first-child h1 {
   header > div:first-child h1 {
     font-size: clamp(17px, 4.4vw, 19px) !important;
     line-height: 1.15 !important;
+  }
+}
+
+/* Phone and tablet header: equal logo and title halves with a centered divider. */
+@media (max-width: 900px) {
+  header > div:first-child {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 0 !important;
+    overflow: visible !important;
+  }
+
+  header > div:first-child > img {
+    width: calc(100% - 12px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+
+  header > div:first-child > div {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: clamp(8px, 1.6vw, 14px) !important;
+    border-left: 1px solid #d6dde3 !important;
+  }
+
+  header > div:first-child h1 {
+    font-size: clamp(20px, 5.7vw, 36px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.035em !important;
+    white-space: nowrap !important;
   }
 }
