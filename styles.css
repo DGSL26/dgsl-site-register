@@ -2502,3 +2502,24 @@ header > div:first-child h1 {
     white-space: nowrap !important;
   }
 }
+
+/* Keep the iPhone Home Screen app header below the solid status bar. */
+header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  background: #fff !important;
+  padding-top: calc(18px + env(safe-area-inset-top, 0px)) !important;
+}
+
+@media (max-width: 800px) {
+  header {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding-top: calc(15px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
