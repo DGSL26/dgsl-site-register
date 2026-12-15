@@ -2554,10 +2554,12 @@ header {
   }
 
   header > div:first-child > img {
-    flex: 0 1 auto !important;
-    width: clamp(94px, 30vw, 160px) !important;
-    max-width: 44% !important;
-    height: auto !important;
+    flex: 0 0 auto !important;
+    width: clamp(94px, 30vw, 150px) !important;
+    max-width: none !important;
+    height: clamp(19px, 6.06vw, 30.3px) !important;
+    aspect-ratio: 55 / 11.1 !important;
+    object-fit: fill !important;
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
@@ -2660,6 +2662,7 @@ header {
 
   header > div:first-child > img {
     width: clamp(82px, 28vw, 100px) !important;
+    height: clamp(16.6px, 5.66vw, 20.2px) !important;
   }
 
   header > div:first-child h1 {
