@@ -2678,3 +2678,15 @@ header {
   }
 
 }
+
+/* Preserve vertical scrolling so the sticky header can remain pinned in Safari. */
+html,
+body {
+  overflow-x: clip !important;
+}
+
+header {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+}
