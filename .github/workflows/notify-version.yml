@@ -35,12 +35,6 @@ jobs:
       - name: Check whether website version changed
         id: version_check
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "Manual workflow run — creating notification for the current website version."
-            echo "version_changed=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
           CURRENT_VERSION=$(grep -oE "const SITE_VERSION = '[0-9]+\.[0-9]+\.[0-9]+'" app.js | head -1 | sed -E "s/.*'([0-9]+\.[0-9]+\.[0-9]+)'.*/\1/")
           PREVIOUS_VERSION=$(git show HEAD^:app.js 2>/dev/null | grep -oE "const SITE_VERSION = '[0-9]+\.[0-9]+\.[0-9]+'" | head -1 | sed -E "s/.*'([0-9]+\.[0-9]+\.[0-9]+)'.*/\1/")
 
@@ -68,10 +62,23 @@ jobs:
           fi
 
           echo "Removing previous LIVE website-update notifications..."
-          curl --fail-with-body             --http1.1             --retry 3             --retry-all-errors             -X DELETE             "$SUPABASE_URL/rest/v1/site_notifications?id=not.is.null"             -H "apikey: $SUPABASE_SECRET_KEY"             -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
+          curl --fail-with-body \
+            --http1.1 \
+            --retry 3 \
+            --retry-all-errors \
+            -X DELETE \
+            "$SUPABASE_URL/rest/v1/site_notifications?id=not.is.null" \
+            -H "apikey: $SUPABASE_SECRET_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SECRET_KEY"
 
           echo "Loading active sites..."
-          SITES_JSON=$(curl --fail-with-body             --http1.1             --retry 3             --retry-all-errors             "$SUPABASE_URL/rest/v1/sites?select=site_id&active=eq.true&order=site_id"             -H "apikey: $SUPABASE_SECRET_KEY"             -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
+          SITES_JSON=$(curl --fail-with-body \
+            --http1.1 \
+            --retry 3 \
+            --retry-all-errors \
+            "$SUPABASE_URL/rest/v1/sites?select=site_id&active=eq.true&order=site_id" \
+            -H "apikey: $SUPABASE_SECRET_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SECRET_KEY")
 
           echo "Active sites:"
           echo "$SITES_JSON" | jq -r '.[].site_id'
@@ -89,7 +96,23 @@ jobs:
 
             echo "Creating notification for $SITE_ID..."
 
-            jq -n               --arg site_id "$SITE_ID"               --arg version "$VERSION"               --arg title "Website updated"               --arg message "A new version of the DGSL Site Register is available. Please refresh the website to load the latest version."               '{site_id:$site_id,version:$version,title:$title,message:$message}'               | curl --fail-with-body                   --http1.1                   --retry 3                   --retry-all-errors                   -X POST                   "$SUPABASE_URL/rest/v1/site_notifications"                   -H "apikey: $SUPABASE_SECRET_KEY"                   -H "Authorization: Bearer $SUPABASE_SECRET_KEY"                   -H "Content-Type: application/json"                   -H "Prefer: return=minimal"                   --data-binary @-
+            jq -n \
+              --arg site_id "$SITE_ID" \
+              --arg version "$VERSION" \
+              --arg title "Website updated" \
+              --arg message "A new version of the DGSL Site Register is available. Please refresh the website to load the latest version." \
+              '{site_id:$site_id,version:$version,title:$title,message:$message}' \
+              | curl --fail-with-body \
+                  --http1.1 \
+                  --retry 3 \
+                  --retry-all-errors \
+                  -X POST \
+                  "$SUPABASE_URL/rest/v1/site_notifications" \
+                  -H "apikey: $SUPABASE_SECRET_KEY" \
+                  -H "Authorization: Bearer $SUPABASE_SECRET_KEY" \
+                  -H "Content-Type: application/json" \
+                  -H "Prefer: return=minimal" \
+                  --data-binary @-
 
           done < <(echo "$SITES_JSON" | jq -r '.[].site_id')
 
